@@ -1,0 +1,71 @@
+name: Deploy til Cloudflare Pages
+
+# Ett Cloudflare Pages-prosjekt, `svev`, med startsiden på / og appene på /klang/ og /spor/
+# (samme domene, så koblingen bruker relative stier). Produksjon: https://svev.naerverk.no
+# main → produksjon. PR-er fra samme repo → forhåndsvisning på https://<branch>.svev.pages.dev.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: cloudflare-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    # PR-er fra forks får ikke secrets, så de testes (ci.yml) men publiseres ikke.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Hoppes over (med en merknad) til secrets er lagt inn i repoet.
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Mangler Cloudflare-secrets
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::CLOUDFLARE_API_TOKEN er ikke satt – publisering hoppes over."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: env.HAS_TOKEN == 'true'
+
+      - name: Bygg
+        if: env.HAS_TOKEN == 'true'
+        run: npm run build
+        env:
+          BASE_PATH: /
+
+      - name: Publiser til Cloudflare Pages (svev)
+        if: env.HAS_TOKEN == 'true'
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=svev --branch=${{ github.head_ref || github.ref_name }}
+
+      - name: Forhåndsvisnings-URL
+        if: env.HAS_TOKEN == 'true' && github.event_name == 'pull_request'
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: echo "svev forhåndsvisning: ${DEPLOY_URL}" >> "$GITHUB_STEP_SUMMARY"

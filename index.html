@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>svev</title>
+    <meta name="description" content="svev – små nettapper for å lære om lydbølger, helt i nettleseren." />
+    <meta name="theme-color" content="#EEF0EC" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Startside i multi-page-bygget (npm run dev / npm run build). Relative lenker: virker både på
+         rot-domene og under en understi. -->
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #eef0ec;
+        color: #1b1f1c;
+        font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      main {
+        width: min(560px, 100% - 32px);
+        padding: 32px 0;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 32px;
+      }
+      .lead {
+        margin: 0 0 24px;
+        color: #3f4642;
+      }
+      .apps {
+        display: grid;
+        gap: 12px;
+      }
+      .app {
+        display: block;
+        padding: 16px 20px;
+        border: 1px solid #c9cec8;
+        border-radius: 14px;
+        background: #fff;
+        color: inherit;
+        text-decoration: none;
+      }
+      .app:hover {
+        border-color: #8e968f;
+      }
+      .app:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 2px;
+      }
+      .app strong {
+        display: block;
+        font-size: 18px;
+      }
+      .app span {
+        color: #5d645f;
+      }
+      footer {
+        margin-top: 28px;
+        font-size: 14px;
+        color: #5d645f;
+      }
+      footer a {
+        color: #1b1f1c;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>svev</h1>
+      <p class="lead">Små nettapper for å lære om lydbølger. Alt skjer i nettleseren.</p>
+      <div class="apps">
+        <a class="app" href="./klang/"><strong>svev·klang</strong><span>Signalgenerator med fire kanaler</span></a>
+        <a class="app" href="./spor/"><strong>svev·spor</strong><span>Oscilloskop for mikrofon og klang</span></a>
+      </div>
+      <footer>
+        <p>
+          Et <a href="https://naerverk.no" rel="noreferrer">nærverk</a>-prosjekt. Utviklet med KI-assistanse
+          (Claude Code). MIT-lisens. Kontakt: <a href="mailto:jens@naerverk.no">jens@naerverk.no</a>
+        </p>
+        <p>
+          <a href="https://github.com/Naerverk/svev" rel="noreferrer">Kildekode</a> ·
+          <a href="./tredjepartslisenser.txt">Tredjepartslisenser</a> ·
+          <a href="https://www.buymeacoffee.com/jenslien" rel="noreferrer">Støtt utviklingen</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- spor: scop-skjerm med trådkors og grønn sinus -->
+  <rect width="32" height="32" rx="7" fill="#0D1512"/>
+  <path d="M16 4v24M4 16h24" stroke="#2F4439" stroke-width="1.5"/>
+  <path d="M3 16c3-10 6.5-10 9.5 0s6.5 10 9.5 0 4.5-7 7-5" fill="none" stroke="#4BE39B" stroke-width="3" stroke-linecap="round"/>
+</svg>

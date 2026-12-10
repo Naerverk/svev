@@ -1,0 +1,13 @@
+# Cloudflare Pages: filene i /assets/ har innholdshash i navnet og endres aldri, så nettleseren kan
+# beholde dem i ett år. HTML-sidene hentes på nytt (standard), så nye versjoner slår igjennom.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+
+/tredjepartslisenser.txt
+  Content-Type: text/plain; charset=utf-8
+
+/*/tredjepartslisenser.txt
+  Content-Type: text/plain; charset=utf-8
