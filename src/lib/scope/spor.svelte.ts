@@ -275,6 +275,8 @@ function createSpor() {
     setTunerA4: (a4: number) => commit((s) => core.setTunerA4(s, a4)),
     /** Gjennomsnitt over flere målinger i spekteret. */
     toggleSpectrumAvg: () => commit((s) => core.toggleSpectrumAvg(s)),
+    /** Vis/skjul Nyquist-grensen i spekteret. */
+    toggleSpectrumNyquist: () => commit((s) => core.toggleSpectrumNyquist(s)),
     setCursors: (partial: Partial<core.CursorState>) => commit((s) => core.setCursors(s, partial)),
     /** Slår en kilde av/på (siste kilde kan ikke slås av). Starter/stopper mikrofonen – kall fra klikk. */
     toggleSource: (id: SourceId): Promise<void> => {

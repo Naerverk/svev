@@ -58,6 +58,8 @@ export interface SporState {
   tunerA4: number;
   /** Gjennomsnitt over flere målinger i spekteret (tillegg; gamle data → på). */
   spectrumAvg: boolean;
+  /** Vis Nyquist-grensen i spekteret (tillegg; gamle data → på). */
+  spectrumNyquist: boolean;
 }
 
 /**
@@ -86,6 +88,7 @@ export function defaultState(): SporState {
     spectrumRef: 'ingen',
     tunerA4: DEFAULT_A4,
     spectrumAvg: true,
+    spectrumNyquist: true,
   };
 }
 
@@ -200,6 +203,10 @@ export function toggleSpectrumAvg(state: SporState): void {
   state.spectrumAvg = !state.spectrumAvg;
 }
 
+export function toggleSpectrumNyquist(state: SporState): void {
+  state.spectrumNyquist = !state.spectrumNyquist;
+}
+
 export function setSpectrumRef(state: SporState, ref: HarmonicRef): void {
   if (isHarmonicRef(ref)) state.spectrumRef = ref;
 }
@@ -247,6 +254,7 @@ export function reset(state: SporState): void {
   state.filters = d.filters;
   state.spectrumRef = d.spectrumRef;
   state.spectrumAvg = d.spectrumAvg;
+  state.spectrumNyquist = d.spectrumNyquist;
   normalizeSources(state);
 }
 
@@ -304,6 +312,7 @@ export function deserialize(raw: string | null | undefined): SporState {
   if (isHarmonicRef(d.spectrumRef)) s.spectrumRef = d.spectrumRef;
   if (isNum(d.tunerA4)) setTunerA4(s, d.tunerA4);
   if (typeof d.spectrumAvg === 'boolean') s.spectrumAvg = d.spectrumAvg;
+  if (typeof d.spectrumNyquist === 'boolean') s.spectrumNyquist = d.spectrumNyquist;
   normalizeSources(s);
   return s;
 }

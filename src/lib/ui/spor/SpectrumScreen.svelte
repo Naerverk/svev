@@ -35,6 +35,8 @@
     reference?: HarmonicRef;
     /** Gjennomsnitt av effekten over flere målinger (≈ 0,2 s) i stedet for lett utjevning. */
     average?: boolean;
+    /** Vis Nyquist-grensen (aksen går litt forbi den). Av: aksen slutter på 20 kHz uten markering. */
+    nyquist?: boolean;
   }
 
   let {
@@ -47,6 +49,7 @@
     fundamentals = {},
     reference = 'ingen',
     average = false,
+    nyquist = true,
   }: Props = $props();
 
   const F_MIN = 20;
@@ -168,9 +171,11 @@
 
     // Nyquist (høyeste blant sporene som vises) bestemmer øvre akse
     let nyq = 0;
-    for (const t of traces) {
-      const m = last.get(t.id);
-      if (m && smooth.has(t.id)) nyq = Math.max(nyq, m.sr / 2);
+    if (nyquist) {
+      for (const t of traces) {
+        const m = last.get(t.id);
+        if (m && smooth.has(t.id)) nyq = Math.max(nyq, m.sr / 2);
+      }
     }
     fTop = nyq > 0 ? Math.max(F_MAX, nyq * NYQ_MARGIN) : F_MAX;
     LOG_SPAN = Math.log10(fTop) - LOG_MIN;
@@ -523,6 +528,7 @@
     void traces.length;
     void filters.map((f) => f.text).join();
     void reference;
+    void nyquist;
     void fundamentals.klang;
     void fundamentals.mic;
     if (hold) draw();

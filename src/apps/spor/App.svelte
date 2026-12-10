@@ -365,6 +365,10 @@
               title="Gjennomsnitt over flere målinger: roligere støygulv, samme nivåer"
               onclick={() => spor.toggleSpectrumAvg()}>Snitt</button
             >
+            <button type="button" class="avg" class:on={st.spectrumNyquist} aria-pressed={st.spectrumNyquist}
+              title="Vis Nyquist-grensen (halve samplefrekvensen): over den finnes ingen frekvenser"
+              onclick={() => spor.toggleSpectrumNyquist()}>Nyquist</button
+            >
           {/if}
           <InputMeter db={inputDb} />
         </div>
@@ -405,6 +409,7 @@
               fundamentals={{ klang: meas.klang?.frequency ?? null, mic: meas.mic?.frequency ?? null }}
               reference={st.spectrumRef}
               average={st.spectrumAvg}
+              nyquist={st.spectrumNyquist}
             />
           {/if}
         </div>

@@ -250,3 +250,14 @@ describe('tuner-referanse', () => {
     expect(core.deserialize(core.serialize(s)).tunerA4).toBe(442);
   });
 });
+
+describe('spektervalg', () => {
+  it('snitt og Nyquist er på som standard, kan slås av og lagres', () => {
+    const s = core.defaultState();
+    expect([s.spectrumAvg, s.spectrumNyquist]).toEqual([true, true]);
+    core.toggleSpectrumAvg(s);
+    core.toggleSpectrumNyquist(s);
+    const t = core.deserialize(core.serialize(s));
+    expect([t.spectrumAvg, t.spectrumNyquist]).toEqual([false, false]);
+  });
+});
