@@ -227,6 +227,23 @@ export function fft(buf: ArrayLike<number>, size = FFT_DEFAULT_SIZE, out?: Float
   return res;
 }
 
+/** FFT-lengde i spekter-visningen: 16384 gir ≈ 2,9 Hz per bin ved 48 kHz (god oppløsning i bassen). */
+export const FFT_SPECTRUM_SIZE = FFT_MAX_SIZE;
+
+/**
+ * Glidende gjennomsnitt av effekten (ikke dB) per bin, som på en spektrumanalysator: støygulvet blir
+ * roligere uten at nivåene forskyves. `pow` holder tilstanden (lineær effekt) og oppdateres; resultatet
+ * skrives som dB til `outDb`. `alpha` = vekt for ny måling (0–1).
+ */
+export function averageSpectrum(pow: Float32Array, db: ArrayLike<number>, alpha: number, outDb: Float32Array): void {
+  const n = Math.min(pow.length, db.length, outDb.length);
+  for (let i = 0; i < n; i++) {
+    const p = 10 ** (db[i] / 10);
+    const v = (pow[i] += alpha * (p - pow[i]));
+    outDb[i] = v > 0 ? Math.max(DB_FLOOR, 10 * Math.log10(v)) : DB_FLOOR;
+  }
+}
+
 /** Hz per bin for en FFT med `size` punkter. */
 export const fftBinHz = (size: number, sampleRate: number): number => sampleRate / size;
 

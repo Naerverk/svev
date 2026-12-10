@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   autoset,
+  averageSpectrum,
   crossingFraction,
   cursorReadout,
   DB_FLOOR,
@@ -337,5 +338,22 @@ describe('estimatePeriod – oktavvakt', () => {
     const a = sine(220, 16384, 0.05);
     const b = sine(440, 16384, 0.5);
     expect(freqOf(a.map((v, i) => v + b[i]))).toBeCloseTo(220, 0);
+  });
+});
+
+describe('averageSpectrum', () => {
+  it('gjennomsnitt i effekt: to målinger −10 og −20 dB med vekt ½ gir 10·log10((0,1 + 0,01)/2)', () => {
+    const pow = Float32Array.of(0.1);
+    const out = new Float32Array(1);
+    averageSpectrum(pow, [-20], 0.5, out);
+    expect(out[0]).toBeCloseTo(10 * Math.log10(0.055), 4);
+  });
+
+  it('konvergerer mot et stabilt nivå og holder seg over gulvet', () => {
+    const pow = new Float32Array(2);
+    const out = new Float32Array(2);
+    for (let k = 0; k < 200; k++) averageSpectrum(pow, [-30, -400], 0.15, out);
+    expect(out[0]).toBeCloseTo(-30, 3);
+    expect(out[1]).toBe(DB_FLOOR);
   });
 });

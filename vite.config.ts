@@ -3,7 +3,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
-import { renderThirdPartyLicenses } from './scripts/third-party-licenses.ts'
+import { licenseData, renderThirdPartyLicenses } from './scripts/third-party-licenses.ts'
 
 const root = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
@@ -28,24 +28,30 @@ function resolveBase(): string {
 const version: string = JSON.parse(readFileSync(root('./package.json'), 'utf8')).version
 
 /**
- * Lisenstekster for all tredjepartskode som følger med appen: `tredjepartslisenser.txt` ved siden av
- * hver app-side (så «Om svev» kan lenke relativt), og serveres også av utviklingsserveren.
+ * Lisenser for svev og all tredjepartskode som følger med: `tredjepartslisenser.txt` (ren tekst) og
+ * `lisenser.json` (vises i «Om svev») ved siden av hver side, så de kan hentes relativt. Serveres
+ * også av utviklingsserveren.
  */
-function thirdPartyLicenses(): Plugin {
-  const FILE = 'tredjepartslisenser.txt'
+function licenses(): Plugin {
+  const files = {
+    'tredjepartslisenser.txt': { type: 'text/plain; charset=utf-8', body: renderThirdPartyLicenses },
+    'lisenser.json': { type: 'application/json; charset=utf-8', body: () => JSON.stringify(licenseData()) },
+  }
   return {
-    name: 'svev-tredjepartslisenser',
+    name: 'svev-lisenser',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (!req.url?.split('?')[0].endsWith(`/${FILE}`)) return next()
-        res.setHeader('Content-Type', 'text/plain; charset=utf-8')
-        res.end(renderThirdPartyLicenses())
+        const name = req.url?.split('?')[0].split('/').pop() as keyof typeof files | undefined
+        const f = name ? files[name] : undefined
+        if (!f) return next()
+        res.setHeader('Content-Type', f.type)
+        res.end(f.body())
       })
     },
     generateBundle() {
-      const source = renderThirdPartyLicenses()
-      for (const dir of ['', ...APPS.map((a) => `${a}/`)]) {
-        this.emitFile({ type: 'asset', fileName: `${dir}${FILE}`, source })
+      for (const [name, f] of Object.entries(files)) {
+        const source = f.body()
+        for (const dir of ['', ...APPS.map((a) => `${a}/`)]) this.emitFile({ type: 'asset', fileName: `${dir}${name}`, source })
       }
     },
   }
@@ -56,7 +62,7 @@ export default defineConfig({
   root: root('./'),
   base: resolveBase(),
   define: { __APP_VERSION__: JSON.stringify(version) },
-  plugins: [svelte({ configFile: root('./svelte.config.js') }), thirdPartyLicenses()],
+  plugins: [svelte({ configFile: root('./svelte.config.js') }), licenses()],
   build: {
     outDir: root('./dist'),
     emptyOutDir: true,

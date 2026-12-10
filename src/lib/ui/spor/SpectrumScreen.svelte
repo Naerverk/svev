@@ -12,6 +12,7 @@
     refineFundamental,
     type HarmonicRef,
   } from '../../scope/harmonics';
+  import { averageSpectrum } from '../../scope/dsp';
 
   interface Props {
     traces: TraceView[];
@@ -32,6 +33,8 @@
     fundamentals?: Partial<Record<SourceId, number | null>>;
     /** Referansekurve: forventet nivå per overtone relativt til målt grunntone-topp. */
     reference?: HarmonicRef;
+    /** Gjennomsnitt av effekten over flere målinger (≈ 0,2 s) i stedet for lett utjevning. */
+    average?: boolean;
   }
 
   let {
@@ -43,6 +46,7 @@
     onpeaks,
     fundamentals = {},
     reference = 'ingen',
+    average = false,
   }: Props = $props();
 
   const F_MIN = 20;
@@ -85,6 +89,10 @@
 
   // glattede spektre (dB), én per kilde
   const smooth = new Map<SourceId, Float32Array>();
+  // effekt-gjennomsnitt (lineær effekt) når `average` er på
+  const power = new Map<SourceId, Float32Array>();
+  /** Vekt for ny måling i gjennomsnittet: ≈ 0,2 s tidskonstant ved ~30 spektre i sekundet. */
+  const AVG_ALPHA = 0.15;
   const last = new Map<SourceId, { sr: number; size: number }>();
   const peaks: Partial<Record<SourceId, number | null>> = {};
 
@@ -106,15 +114,26 @@
       const s = getSpectrum(t.id);
       if (!s) {
         smooth.delete(t.id);
+        power.delete(t.id);
         peaks[t.id] = null;
         continue;
       }
       let sm = smooth.get(t.id);
-      if (!sm || sm.length !== s.db.length) {
+      const fresh = !sm || sm.length !== s.db.length;
+      if (fresh) {
         sm = Float32Array.from(s.db);
         smooth.set(t.id, sm);
+      }
+      if (average) {
+        let pw = power.get(t.id);
+        if (fresh || !pw || pw.length !== s.db.length) {
+          pw = Float32Array.from(s.db, (d) => 10 ** (d / 10));
+          power.set(t.id, pw);
+        }
+        averageSpectrum(pw, s.db, AVG_ALPHA, sm!);
       } else {
-        for (let i = 0; i < sm.length; i++) sm[i] = sm[i] * 0.55 + s.db[i] * 0.45;
+        power.delete(t.id);
+        if (!fresh) for (let i = 0; i < sm!.length; i++) sm![i] = sm![i] * 0.55 + s.db[i] * 0.45;
       }
       last.set(t.id, { sr: s.sampleRate, size: s.size });
     }

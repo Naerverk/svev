@@ -1,4 +1,5 @@
-// Lager lisensoversikten for all tredjepartskode som følger med i dist/ (tredjepartslisenser.txt).
+// Lager lisensoversikten for svev og all tredjepartskode som følger med i dist/
+// (tredjepartslisenser.txt, og lisenser.json som vises i «Om svev»).
 // Går gjennom kjøretidsavhengighetene i package.json. Bygget feiler hvis en pakke mangler
 // lisensfil.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -28,6 +29,8 @@ function licenseText(dir: string, name: string): string {
 
 interface LicenseEntry {
   key: string
+  name: string
+  version: string
   license: string
   text: string
 }
@@ -43,25 +46,34 @@ export function collectThirdPartyLicenses(): LicenseEntry[] {
     const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
     const key = `${pkg.name}@${pkg.version}`
     if (seen.has(key)) continue
-    seen.set(key, { key, license: pkg.license ?? 'se teksten', text: licenseText(dir, key) })
+    seen.set(key, { key, name: pkg.name, version: pkg.version, license: pkg.license ?? 'se teksten', text: licenseText(dir, key) })
     if (NO_RECURSE.has(name)) continue
     for (const dep of Object.keys(pkg.dependencies ?? {})) queue.push([dep, dir])
   }
   return [...seen.values()].sort((a, b) => a.key.localeCompare(b.key))
 }
 
+/** svevs egen lisens (LICENSE i prosjektroten). */
+function ownLicense(): string {
+  return readFileSync(join(root, 'LICENSE'), 'utf8').trim()
+}
+
+/** Lisensdata for «Om svev» (lisenser.json): svevs egen lisens og alle tredjepartspakker. */
+export function licenseData(): { own: { license: string; text: string }; thirdParty: LicenseEntry[] } {
+  return { own: { license: 'MIT', text: ownLicense() }, thirdParty: collectThirdPartyLicenses() }
+}
+
+/** Samme innhold som ren tekst (tredjepartslisenser.txt). */
 export function renderThirdPartyLicenses(): string {
+  const rule = '='.repeat(78)
   const header = [
-    'svev – tredjepartsprogramvare',
+    'svev – lisenser',
     '',
-    'svev er selv MIT-lisensiert (se LICENSE i kildekoden: https://github.com/Naerverk/svev).',
-    'Appene inneholder følgende tredjepartspakker:',
-    '- Svelte (kjøretiden kompileres inn i appen)',
-    '- Fontene Inter, JetBrains Mono og Space Grotesk (SIL Open Font License 1.1), via fontsource (variable, latinsk tegnsett)',
+    'svev er MIT-lisensiert. Appene inneholder også Svelte (kjøretiden kompileres inn) og fontene',
+    'Inter, JetBrains Mono og Space Grotesk (SIL Open Font License 1.1, via fontsource).',
     '',
+    `${rule}\nsvev – MIT\n${rule}\n\n${ownLicense()}\n`,
   ]
-  const body = collectThirdPartyLicenses().map(
-    (e) => `${'='.repeat(78)}\n${e.key} – ${e.license}\n${'='.repeat(78)}\n\n${e.text}\n`,
-  )
+  const body = collectThirdPartyLicenses().map((e) => `${rule}\n${e.key} – ${e.license}\n${rule}\n\n${e.text}\n`)
   return `${header.join('\n')}\n${body.join('\n')}`
 }

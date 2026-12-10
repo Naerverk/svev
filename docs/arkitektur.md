@@ -71,7 +71,8 @@ Alle meldinger har `svev: 1` og `type`: `hello`, `hello-ack`, `ping`, `samples`,
   kontrollerer mot spekteret; topp–topp, RMS og toppnivå.
 - **Tuner** (`note.ts`): frekvens → nærmeste tone (norske navn, B = B♭, H = B) og avvik i cent,
   med valgbar A4 og hysterese.
-- **Spekter**: radix-2 FFT med Hann-vindu, overtonemarkører og referansekurver (`harmonics.ts`).
+- **Spekter**: radix-2 FFT (16384 punkter) med Hann-vindu, valgfritt effektgjennomsnitt («Snitt»),
+  overtonemarkører og referansekurver (`harmonics.ts`).
 
 ## Lagring
 
@@ -81,7 +82,7 @@ Bare innstillinger lagres, i nettleserens `localStorage`:
 |---|---|
 | `svev.klang.v1` | kanaler, master, valgt forhåndsvalg/akkord/instrument |
 | `svev.klang.view.v1` | tidsvindu, Y-zoom, skjulte spor |
-| `svev.spor.v1` | kilder, gain, tid/rute, trigger, filter, visning, tunerens A4 |
+| `svev.spor.v1` | kilder, gain, tid/rute, trigger, filter, visning, tunerens A4, snitt i spekteret |
 
 Nye felt legges alltid til som valgfrie, så gamle lagrede data kan lastes. Ugyldige verdier
 erstattes med standardverdier.

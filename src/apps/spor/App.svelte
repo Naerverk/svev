@@ -361,6 +361,10 @@
                 {/each}
               </select>
             </label>
+            <button type="button" class="avg" class:on={st.spectrumAvg} aria-pressed={st.spectrumAvg}
+              title="Gjennomsnitt over flere målinger: roligere støygulv, samme nivåer"
+              onclick={() => spor.toggleSpectrumAvg()}>Snitt</button
+            >
           {/if}
           <InputMeter db={inputDb} />
         </div>
@@ -400,6 +404,7 @@
               filters={filterCurves}
               fundamentals={{ klang: meas.klang?.frequency ?? null, mic: meas.mic?.frequency ?? null }}
               reference={st.spectrumRef}
+              average={st.spectrumAvg}
             />
           {/if}
         </div>
@@ -650,6 +655,23 @@
     background-color: var(--bg);
   }
   .refsel .sel.on {
+    border-color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--text);
+    font-weight: 600;
+  }
+  .avg {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 14px;
+  }
+  .avg:hover:not(.on) {
+    background: var(--bg);
+  }
+  .avg.on {
     border-color: var(--text);
     box-shadow: inset 0 0 0 1px var(--text);
     font-weight: 600;

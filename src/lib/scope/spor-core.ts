@@ -56,6 +56,8 @@ export interface SporState {
   spectrumRef: HarmonicRef;
   /** Tunerens referanse: A4 i Hz (tillegg; gamle data → 440). */
   tunerA4: number;
+  /** Gjennomsnitt over flere målinger i spekteret (tillegg; gamle data → på). */
+  spectrumAvg: boolean;
 }
 
 /**
@@ -83,6 +85,7 @@ export function defaultState(): SporState {
     filters: { mic: defaultFilterSettings(), klang: defaultFilterSettings() },
     spectrumRef: 'ingen',
     tunerA4: DEFAULT_A4,
+    spectrumAvg: true,
   };
 }
 
@@ -193,6 +196,10 @@ export function setTunerA4(state: SporState, a4: number): void {
   if (A4_OPTIONS.includes(a4)) state.tunerA4 = a4;
 }
 
+export function toggleSpectrumAvg(state: SporState): void {
+  state.spectrumAvg = !state.spectrumAvg;
+}
+
 export function setSpectrumRef(state: SporState, ref: HarmonicRef): void {
   if (isHarmonicRef(ref)) state.spectrumRef = ref;
 }
@@ -239,6 +246,7 @@ export function reset(state: SporState): void {
   state.cursors = d.cursors;
   state.filters = d.filters;
   state.spectrumRef = d.spectrumRef;
+  state.spectrumAvg = d.spectrumAvg;
   normalizeSources(state);
 }
 
@@ -295,6 +303,7 @@ export function deserialize(raw: string | null | undefined): SporState {
   }
   if (isHarmonicRef(d.spectrumRef)) s.spectrumRef = d.spectrumRef;
   if (isNum(d.tunerA4)) setTunerA4(s, d.tunerA4);
+  if (typeof d.spectrumAvg === 'boolean') s.spectrumAvg = d.spectrumAvg;
   normalizeSources(s);
   return s;
 }

@@ -5,7 +5,7 @@
 // Måleverdier: kall `spor.measurements(id)` f.eks. 4 ganger i sekundet.
 import type { LinkEnv } from '../link/endpoint';
 import { createSporLink, type SporLink } from '../link/spor-link';
-import { autoset, cursorReadout, fft, FFT_DEFAULT_SIZE, fftBinHz, measure } from './dsp';
+import { autoset, cursorReadout, fft, FFT_SPECTRUM_SIZE, fftBinHz, measure } from './dsp';
 import { magnitudeDb, type FilterBand, type FilterSlope } from './filter';
 import { alignedFrame, triggeredFrame, type FrameAnchor } from './frame';
 import type { HarmonicRef } from './harmonics';
@@ -209,7 +209,7 @@ function createSpor() {
 
   function spectrum(
     id: SourceId,
-    size = FFT_DEFAULT_SIZE,
+    size = FFT_SPECTRUM_SIZE,
     out?: Float32Array,
   ): { db: Float32Array; binHz: number; sampleRate: number; size: number } | null {
     if (!state.sources[id].enabled) return null;
@@ -273,6 +273,8 @@ function createSpor() {
     /** Referansekurve for overtoner i spekteret. */
     setSpectrumRef: (ref: HarmonicRef) => commit((s) => core.setSpectrumRef(s, ref)),
     setTunerA4: (a4: number) => commit((s) => core.setTunerA4(s, a4)),
+    /** Gjennomsnitt over flere målinger i spekteret. */
+    toggleSpectrumAvg: () => commit((s) => core.toggleSpectrumAvg(s)),
     setCursors: (partial: Partial<core.CursorState>) => commit((s) => core.setCursors(s, partial)),
     /** Slår en kilde av/på (siste kilde kan ikke slås av). Starter/stopper mikrofonen – kall fra klikk. */
     toggleSource: (id: SourceId): Promise<void> => {
