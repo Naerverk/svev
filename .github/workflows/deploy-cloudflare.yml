@@ -70,4 +70,5 @@ jobs:
         if: steps.token.outputs.ok == 'true' && github.event_name == 'pull_request'
         env:
           DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
-        run: echo "svev forhåndsvisning: ${DEPLOY_URL}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "svev forhåndsvisning: ${DEPLOY_URL}" >> "$GITHUB_STEP_SUMMARY"
