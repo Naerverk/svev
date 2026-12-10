@@ -1,5 +1,5 @@
 <script lang="ts">
-  // «Om svev»: kort informasjon, KI-merking, personvern og lisenser. Åpnes fra headeren.
+  // «Om svev»: kort informasjon, personvern og lisenser. Åpnes fra headeren.
   interface Props {
     open: boolean;
     onclose: () => void;
@@ -32,14 +32,7 @@
 
     <p>
       svev er små nettapper for å lære om lydbølger: <strong>klang</strong> er en signalgenerator og
-      <strong>spor</strong> et oscilloskop. Alt skjer i nettleseren. svev er et
-      <a href="https://naerverk.no" target="_blank" rel="noreferrer">nærverk</a>-prosjekt.
-    </p>
-
-    <h3>KI-assistert</h3>
-    <p>
-      svev er utviklet med KI-assistanse (Claude Code). Koden er gjennomgått og testet, men kan ha feil.
-      Meld gjerne fra om noe ikke stemmer.
+      <strong>spor</strong> et oscilloskop. Alt skjer i nettleseren. svev er et nærverk-prosjekt.
     </p>
 
     <h3>Personvern</h3>
@@ -56,7 +49,6 @@
     </p>
 
     <p class="links">
-      <a href="https://github.com/Naerverk/svev" target="_blank" rel="noreferrer">Kildekode</a>
       <a href="./tredjepartslisenser.txt" target="_blank" rel="noreferrer">Tredjepartslisenser</a>
       <a href="https://github.com/Naerverk/svev/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">Personvern i detalj</a>
       <a href="https://www.buymeacoffee.com/jenslien" target="_blank" rel="noreferrer">Støtt utviklingen</a>
@@ -99,11 +91,9 @@
   }
   h3 {
     margin: 16px 0 4px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--muted);
+    color: var(--text);
   }
   p,
   ul {

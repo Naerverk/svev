@@ -1,7 +1,7 @@
 <script lang="ts">
   // «INNGANG»-måler over skjermen: toppnivå i dBFS (−60 … 0).
   import { num } from './format';
-  let { db, label = 'INNGANG' }: { db: number | null; label?: string } = $props();
+  let { db, label = 'Inngang' }: { db: number | null; label?: string } = $props();
   const pct = $derived(db == null || !Number.isFinite(db) ? 0 : Math.max(0, Math.min(1, (db + 60) / 60)) * 100);
   const color = $derived(db != null && db > -1 ? 'var(--vu-red)' : db != null && db > -6 ? 'var(--vu-yellow)' : '#16a34a');
   const text = $derived(db == null ? '—' : db === -Infinity ? '\u2212∞' : num(db, 0));
@@ -30,9 +30,6 @@
     gap: 10px;
     font-size: 13px;
     color: var(--text-2);
-  }
-  .lbl {
-    letter-spacing: 1px;
   }
   .bar {
     width: 160px;

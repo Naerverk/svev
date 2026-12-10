@@ -522,7 +522,7 @@
 <div class="screen scr" bind:this={box}>
   <canvas bind:this={canvas} aria-hidden="true"></canvas>
   {#if hold}
-    <span class="hold-badge" aria-hidden="true">HOLD</span>
+    <span class="hold-badge" aria-hidden="true">Hold</span>
   {/if}
 </div>
 
@@ -545,7 +545,6 @@
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 2px;
     color: var(--screen);
     background: var(--screen-text-strong);
     padding: 3px 8px;

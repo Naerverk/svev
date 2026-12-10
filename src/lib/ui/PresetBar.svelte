@@ -15,7 +15,7 @@
 </script>
 
 <section class="presets" aria-label="Forhåndsvalg">
-  <h2 class="cap">FORHÅNDSVALG</h2>
+  <h2 class="cap">Forhåndsvalg</h2>
   {#each presets as p (p.id)}
     <button type="button" class="preset" class:on={p.id === activeId} aria-pressed={p.id === activeId} onclick={() => onapply(p.id)}>
       {p.label}
@@ -39,7 +39,6 @@
   .cap {
     font-size: 13px;
     font-weight: 400;
-    letter-spacing: 1px;
     color: var(--muted);
     margin-right: 8px;
   }

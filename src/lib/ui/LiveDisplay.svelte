@@ -50,7 +50,7 @@
     /** Visningsmodus: beregnet (ideell, alle starter ved t = 0) eller målt (fra lydmotoren). */
     mode?: 'beregnet' | 'maalt';
     onmode?: (m: 'beregnet' | 'maalt') => void;
-    /** Tekst nede til venstre, f.eks. «BEREGNET». */
+    /** Tekst nede til venstre, f.eks. «Beregnet». */
     modeLabel?: string;
   }
 
@@ -94,7 +94,7 @@
     <div class="group">
       <div class="win" role="group" aria-label="Tidsvindu">
         <PmButton dir={-1} label="Kortere tidsvindu" disabled={viewMs <= minMs} onclick={() => onviewms(stepWindow(viewMs, -1))} />
-        <span class="win-val" aria-live="polite"><span class="cap">VINDU</span>≈ {windowMs} ms</span>
+        <span class="win-val" aria-live="polite"><span class="cap">Vindu</span>≈ {windowMs} ms</span>
         <PmButton dir={1} label="Lengre tidsvindu" disabled={viewMs >= maxMs} onclick={() => onviewms(stepWindow(viewMs, 1))} />
       </div>
       <div class="yz">
@@ -123,7 +123,7 @@
       {/if}
       {#if ontrig}
         <label class="trig" title="Sporet skjermen låser på. Auto = laveste tone, slik at den står i ro.">
-          <span class="cap">TRIGG</span>
+          <span class="cap">Trigger</span>
           <select class="tool sel" value={trigValue} onchange={(e) => ontrig(e.currentTarget.value)}>
             {#each trigOptions as o (o.value)}
               <option value={o.value}>{o.label}</option>
@@ -133,7 +133,7 @@
       {/if}
       {#if onhold}
         <button type="button" class="tool" class:on={hold} aria-pressed={hold} disabled={!live} onclick={onhold}
-          title="Vis et rent, fryst bilde. Endrer du noe, tas et nytt bilde automatisk.">HOLD</button
+          title="Vis et rent, fryst bilde. Endrer du noe, tas et nytt bilde automatisk.">Hold</button
         >
       {/if}
       <button type="button" class="tool" onclick={onauto} title="Vis ca. 3–10 perioder av laveste tone, Y ×1">Auto</button>
@@ -163,7 +163,7 @@
             <span class="item" class:off={!l.active}><span class="sw" style:background={l.color}></span>{l.text}</span>
           {/if}
         {/each}
-        <span class="item sum"><span class="sw"></span>SUM</span>
+        <span class="item sum"><span class="sw"></span>Sum</span>
       </span>
       <span class="beat-box">
         {#if selectionText}<span class="selection">{selectionText}</span>{/if}
@@ -172,7 +172,7 @@
     </div>
     <div class="scr-ov bottom foot-row">
       <span
-        >{modeLabel ?? (live ? 'LIVE' : 'FORHÅNDSVISNING')} · {live ? 'vindu' : 'vinduslengde'} {windowMs} ms</span
+        >{modeLabel ?? (live ? 'Live' : 'Forhåndsvisning')} · {live ? 'vindu' : 'vinduslengde'} {windowMs} ms</span
       >
       <span>{peakText}</span>
     </div>
@@ -210,7 +210,6 @@
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 1px;
     color: var(--muted);
   }
   .yz {

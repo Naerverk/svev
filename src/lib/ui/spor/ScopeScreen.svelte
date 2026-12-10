@@ -21,7 +21,7 @@
     overlay: { tl: string; tc: string; tr: string; bl: string; br: string };
     oncursors: (c: Partial<Cursors>) => void;
     ontriggerlevel: (level: number) => void;
-    /** Bytter triggerflanke (klikk på «TRIG ↑/↓» i skjermteksten). */
+    /** Bytter triggerflanke (klikk på «Trigger ↑/↓» i skjermteksten). */
     onedge?: () => void;
     /** Linjer over bunnteksten (f.eks. aktive filtre per spor), i sporfargen. Tas med i lagret bilde. */
     notes?: { text: string; color: string }[];
@@ -364,7 +364,7 @@
   </div>
 
   {#if hold}
-    <span class="hold-badge" aria-hidden="true">HOLD</span>
+    <span class="hold-badge" aria-hidden="true">Hold</span>
   {/if}
 
   {#if cursors.enabled}
@@ -519,7 +519,6 @@
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 2px;
     color: var(--screen);
     background: var(--screen-text-strong);
     padding: 3px 8px;

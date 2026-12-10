@@ -34,10 +34,10 @@
     const vpp = m?.vpp != null && m.vpp > 0 ? sig(m.vpp, 2) : '—';
     const db = m?.rmsDbfs == null ? '—' : m.rmsDbfs === -Infinity ? '\u2212∞' : num(m.rmsDbfs, 0);
     return [
-      { k: 'FREKVENS', v: f.value, u: f.unit },
-      { k: 'PERIODE', v: p.value, u: p.unit },
-      { k: 'TOPP–TOPP', v: vpp, u: '' },
-      { k: 'NIVÅ', v: db, u: 'dBFS' },
+      { k: 'Frekvens', v: f.value, u: f.unit },
+      { k: 'Periode', v: p.value, u: p.unit },
+      { k: 'Topp–topp', v: vpp, u: '' },
+      { k: 'Nivå', v: db, u: 'dBFS' },
     ];
   }
 </script>
@@ -51,7 +51,7 @@
       <dl class="grid">
         <div class="card tone" style:--c={r.color} class:tinted={rows.length > 1}>
           <dt>
-            TONE
+            Tone
             {#if ona4 && a4Options.length > 0 && r === rows[0]}
               <select class="ref" aria-label="Referansetone A4" title="Referansetone: A4 i Hz" value={String(a4)}
                 onchange={(e) => ona4(Number(e.currentTarget.value))}>
@@ -100,8 +100,6 @@
     gap: 8px;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
     color: var(--text-2);
   }
   .sw {
@@ -129,8 +127,7 @@
     border-left: 4px solid var(--c);
   }
   dt {
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: 13px;
     color: var(--muted);
   }
   dd {
@@ -246,7 +243,7 @@
       border-radius: 12px;
     }
     dt {
-      font-size: 11px;
+      font-size: 12px;
     }
     dd {
       font-size: 22px;

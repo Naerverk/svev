@@ -28,8 +28,8 @@
 
 <div class="master">
   <div class="head">
-    <h2>MASTER</h2>
-    <span class="badge">LIMITER PÅ</span>
+    <h2>Master</h2>
+    <span class="badge">Limiter på</span>
   </div>
 
   <div class="meters">
@@ -51,7 +51,7 @@
           onchange={(p) => onlevel(faderToGain(p))}
         />
       </div>
-      <span class="cap">VOLUM</span>
+      <span class="cap">Volum</span>
     </div>
   </div>
 
@@ -67,7 +67,7 @@
   </div>
 
   <button type="button" class="mute" class:on={muted} aria-pressed={muted} onclick={ontogglemute}>
-    {muted ? 'DEMPET' : 'MUTE'}
+    {muted ? 'Dempet' : 'Mute'}
   </button>
 
   <p class="warn">Start lavt. Høye frekvenser på full styrke kan skade hørselen, særlig med hodetelefoner.</p>
@@ -99,7 +99,6 @@
   }
   .badge {
     font-size: 12px;
-    letter-spacing: 1px;
     padding: 4px 8px;
     border-radius: 6px;
     background: var(--master-sunken);
@@ -125,7 +124,6 @@
   }
   .cap {
     font-size: 12px;
-    letter-spacing: 1px;
     color: var(--master-muted);
   }
   .value {
@@ -149,7 +147,6 @@
     color: #fff;
     font-size: 17px;
     font-weight: 700;
-    letter-spacing: 1px;
   }
   .mute:hover {
     filter: brightness(1.08);
@@ -166,7 +163,7 @@
     line-height: 19px;
     color: var(--screen-text-2);
   }
-  /* Lav (≥ 1100 × ≤ 1240 px): målere til venstre fyller høyden kanalstripene gir; verdi og MUTE til høyre. */
+  /* Lav (≥ 1100 × ≤ 1240 px): målere til venstre fyller høyden kanalstripene gir; verdi og Mute til høyre. */
   @media (min-width: 1100px) and (max-height: 1240px) {
     .master {
       display: grid;

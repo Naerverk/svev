@@ -117,7 +117,6 @@
     width: 38px;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.5px;
     color: var(--text-2);
     background: var(--bg);
   }

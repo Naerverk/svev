@@ -251,7 +251,7 @@
 
   // Brikker: lyd (LIVE / Lyd av) og advarsel (Master dempet). Feil vises i meldingslinjen under skjermen.
   const soundPill = $derived(
-    running ? { tone: 'live' as const, text: 'LIVE', label: 'Lyd på (LIVE)' } : { tone: 'off' as const, text: 'Lyd av', label: undefined },
+    running ? { tone: 'live' as const, text: 'Live', label: 'Lyd på' } : { tone: 'off' as const, text: 'Lyd av', label: undefined },
   );
 
   // Kobling til spor (eget vindu, kan være annet domene). Sender sum-signalet når koblet og lyden går.
@@ -368,7 +368,7 @@
       window={liveWindow}
       trigger={triggerOrder}
       windowMs={measured ? windowMs : view.windowMs}
-      modeLabel={measured ? 'MÅLT' : running ? 'BEREGNET' : 'FORHÅNDSVISNING'}
+      modeLabel={measured ? 'Målt' : running ? 'Beregnet' : 'Forhåndsvisning'}
       mode={displayMode}
       onmode={(m) => (displayMode = m)}
       {peakText}

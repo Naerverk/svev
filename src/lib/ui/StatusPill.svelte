@@ -69,7 +69,6 @@
     background: #fde2e2;
     color: #991b1b;
     font-weight: 600;
-    letter-spacing: 0.5px;
   }
   .live .led {
     background: var(--danger);
@@ -79,7 +78,6 @@
     background: var(--text);
     color: #fff;
     font-weight: 600;
-    letter-spacing: 0.5px;
   }
   .hold .led {
     background: #fff;

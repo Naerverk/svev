@@ -210,7 +210,7 @@
         inputmode="text"
         oncommit={commitDb}
       />
-      <span class="cap">NIVÅ</span>
+      <span class="cap">Nivå</span>
     </div>
   </div>
 
@@ -361,7 +361,6 @@
   }
   .cap {
     font-size: 12px;
-    letter-spacing: 1px;
     color: var(--muted);
   }
   .freq {
@@ -498,7 +497,6 @@
       align-self: start;
       padding-left: 2px;
       font-size: 11px;
-      letter-spacing: 0.5px;
     }
     .steps {
       grid-area: steps;

@@ -5,7 +5,7 @@
   import { nearestIndex } from './spor/format';
 
   interface Props {
-    label: string; // «GAIN»
+    label: string; // «Gain»
     hint: string; // «forsterkning»
     ariaLabel: string; // «Gain mikrofon»
     steps: readonly number[];
@@ -132,7 +132,6 @@
   .lbl {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 1px;
   }
   .sw {
     display: inline-block;

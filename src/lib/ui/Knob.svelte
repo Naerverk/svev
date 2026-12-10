@@ -265,8 +265,6 @@
   }
   .unit {
     font-size: 12px;
-    letter-spacing: 1px;
     color: var(--muted);
-    text-transform: uppercase;
   }
 </style>

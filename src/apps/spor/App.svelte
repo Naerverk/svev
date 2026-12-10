@@ -169,9 +169,9 @@
     const trigSrc = mode === 'begge' ? `${TRACE_LABELS[trigSource].toLowerCase()} ` : '';
     const sr = sampleRate > 0 ? `${sig(sampleRate / 1000, 3)} kHz` : '— kHz';
     return {
-      tl: `GAIN ${g} · ${ydiv(st.yPerDiv)} /div`,
+      tl: `Gain ${g} · ${ydiv(st.yPerDiv)}/rute`,
       tc: `${formatDiv(st.timePerDiv)}/div`,
-      tr: `TRIG ${trigSrc}${arrow} ${num(st.trigger.level, 2)}`,
+      tr: `Trigger ${trigSrc}${arrow} ${num(st.trigger.level, 2)}`,
       bl: !isLive ? 'Ingen signal' : triggered ? 'Trigget · låst' : 'Fri løping',
       br: `${sr} · ${points} punkter`,
     };
@@ -200,7 +200,7 @@
   );
 
   const specOverlay = $derived({
-    tl: 'SPEKTER · dBFS / Hz',
+    tl: 'Spekter · dBFS/Hz',
     tr: sampleRate > 0 ? `${sig(sampleRate / 1000, 3)} kHz · FFT` : 'FFT',
   });
 
@@ -290,7 +290,7 @@
       {#snippet status()}
         <StatusPill
           tone={liveState === 'hold' ? 'hold' : liveState === 'live' ? 'live' : 'off'}
-          text={liveState === 'hold' ? 'HOLD' : liveState === 'live' ? 'LIVE' : 'Venter'}
+          text={liveState === 'hold' ? 'Hold' : liveState === 'live' ? 'Live' : 'Venter'}
           label={liveState === 'hold' ? 'Visning fryst (HOLD)' : liveState === 'live' ? 'Signal (LIVE)' : 'Venter på signal'}
         />
       {/snippet}
@@ -431,7 +431,7 @@
         <!-- AUTO og HOLD side om side (som AUTO og RUN/STOP på et oscilloskop). -->
         <div class="ah">
           <button type="button" class="auto" onclick={runAuto} aria-describedby="auto-desc" aria-keyshortcuts="a">
-            <span class="big">AUTO</span>
+            <span class="big">Auto</span>
             <span class="small" id="auto-desc" aria-live="polite">{autoMsg ?? 'tid · gain · trigger'}</span>
           </button>
           <button
@@ -451,7 +451,7 @@
                   ><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg
                 >
               {/if}
-              HOLD
+              Hold
             </span>
             <span class="small" id="hold-desc">{st.hold ? 'trykk for live' : 'frys bildet'}</span>
           </button>
@@ -462,7 +462,7 @@
           <div class="chan" class:multi={gainIds.length > 1} style:--tc={TRACE_COLORS[id]}>
             <div class="chan-top">
               <StepKnob
-                label={gainIds.length > 1 ? `GAIN ${TRACE_LABELS[id].toUpperCase()}` : 'GAIN'}
+                label={gainIds.length > 1 ? `Gain ${TRACE_LABELS[id].toLowerCase()}` : 'Gain'}
                 hint={gainIds.length > 1 ? '' : 'forsterkning'}
                 ariaLabel="Gain {TRACE_LABELS[id].toLowerCase()}"
                 steps={GAIN_STEPS}
@@ -476,7 +476,7 @@
               />
               <div class="slope">
                 <span class="slope-head"
-                  ><span class="lbl">FILTER</span><span class="unit" title="Hvor bratt filtrene demper: 12 eller 24 dB per oktav"
+                  ><span class="lbl">Filter</span><span class="unit" title="Hvor bratt filtrene demper: 12 eller 24 dB per oktav"
                     >dB/okt</span
                   ></span
                 >
@@ -502,7 +502,7 @@
           </div>
         {/each}
         <StepKnob
-          label="TID/DIV"
+          label="Tid/rute"
           hint="x-skala"
           ariaLabel="Tid per rute"
           steps={TIME_STEPS}
@@ -513,7 +513,7 @@
           onchange={(v) => spor.setTimePerDiv(v, true)}
         />
         <StepKnob
-          label="Y-SKALA"
+          label="Y-skala"
           hint="per rute"
           ariaLabel="Y-skala per rute"
           steps={Y_STEPS}
@@ -526,7 +526,7 @@
 
         {#if mode === 'begge'}
           <div class="sect">
-            <span class="lbl" id="trig-src-lbl">TRIGGER</span>
+            <span class="lbl" id="trig-src-lbl">Trigger</span>
             <Segmented
               label="Triggerkilde"
               grid
@@ -566,7 +566,7 @@
 
         {#if st.sources.mic.enabled && devices.length > 0}
           <label class="sect dev">
-            <span class="lbl">INNGANG</span>
+            <span class="lbl">Inngang</span>
             <select
               value={st.sources.mic.deviceId ?? devices[0]?.deviceId}
               onchange={(e) => chooseDevice((e.currentTarget as HTMLSelectElement).value)}
@@ -750,7 +750,6 @@
     font-family: var(--font-display);
     font-size: 26px;
     font-weight: 700;
-    letter-spacing: 2px;
   }
   .auto .small {
     font-size: 13px;
@@ -766,7 +765,6 @@
   .lbl {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 1px;
   }
   select {
     min-height: 44px;
@@ -802,7 +800,6 @@
     font-family: var(--font-display);
     font-size: 22px;
     font-weight: 700;
-    letter-spacing: 2px;
   }
   .hold svg {
     fill: currentColor;
