@@ -477,6 +477,7 @@
                 parse={parseNumber}
                 color={TRACE_COLORS[id]}
                 swatch={gainIds.length > 1 ? TRACE_COLORS[id] : undefined}
+                disabled={st.view !== 'tid'}
                 onchange={(g) => spor.setGain(id, g)}
               />
               <div class="slope">
