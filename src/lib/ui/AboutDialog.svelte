@@ -96,16 +96,18 @@
 
       <h3>Lisenser</h3>
       <p>
-        svev er åpen kildekode under MIT-lisensen. Appen inneholder Svelte (MIT) og fontene Inter, JetBrains Mono
+        svev har MIT-lisens. Appen inneholder også Svelte (MIT) og fontene Inter, JetBrains Mono
         og Space Grotesk (SIL Open Font License).
       </p>
       <button type="button" class="more" onclick={showLicenses}>Vis lisenstekstene</button>
 
-      <div class="support">
-        <CoffeeLink />
-        <span>Kontakt: <a href="mailto:jens@naerverk.no">jens@naerverk.no</a></span>
+      <h3>Kontakt</h3>
+      <p><a href="mailto:jens@naerverk.no">jens@naerverk.no</a></p>
+
+      <div class="foot">
+        <span class="ver">Versjon {__APP_VERSION__}</span>
+        <CoffeeLink small />
       </div>
-      <p class="ver">Versjon {__APP_VERSION__}</p>
     {:else if page === 'personvern'}
       <p>svev samler ikke inn noe om deg. Lyden behandles bare i nettleseren på din egen maskin.</p>
 
@@ -222,16 +224,15 @@
     text-underline-offset: 3px;
     cursor: pointer;
   }
-  .support {
+  .foot {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 10px 18px;
     margin-top: 20px;
-    color: var(--text-2);
   }
   .ver {
-    margin-top: 12px;
     font-size: 13px;
     color: var(--muted);
   }
